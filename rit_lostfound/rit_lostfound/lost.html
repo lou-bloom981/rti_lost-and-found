@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Report Lost Item - RIT</title>
+  <style>
+    body {
+      font-family: 'Helvetica Neue', 'Montserrat', 'Arial', sans-serif;
+      margin: 0;
+      background-color: #ffffff;
+      color: #111;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background-color: #000;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    .form-container {
+      flex: 1;
+      padding: 40px 20px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    input, textarea, select {
+      margin-bottom: 20px;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      padding: 12px;
+      background-color: #0078d7;
+      color: white;
+      border: none;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #005bb5;
+    }
+    footer {
+      background-color: #000;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+    nav {
+      background-color: #111;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links li {
+      margin: 0 20px;
+    }
+    .nav-links a {
+      display: block;
+      padding: 14px 0;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .nav-links a:hover {
+      color: #0078d7;
+    }
+    @media (max-width: 600px) {
+  .form-container {
+    padding: 20px 10px;
+    width: 100%;
+  }
+
+  form {
+    width: 100%;
+  }
+
+  input, textarea, select {
+    font-size: 15px;
+    padding: 10px;
+  }
+
+  button {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  nav .nav-links {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  nav .nav-links li {
+    margin: 10px 0;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Report Lost Item</h1>
+</header>
+<nav>
+  <ul class="nav-links">
+    <li><a href="index.php">Home</a></li>
+    <li><a href="lost.html">Report Lost</a></li>
+    <li><a href="found.html">Report Found</a></li>
+    <li><a href="browse.php">Browse Found Items</a></li>
+  </ul>
+</nav>
+
+<div class="form-container">
+  <form id="lostForm" method="POST" action="submit_lost.php">
+    <label for="itemType">Item Type:</label>
+    <select id="itemType" name="itemType" required>
+      <option value="">-- Select Item Type --</option>
+      <option value="Headphones">Headphones</option>
+      <option value="Mobile">Mobile</option>
+      <option value="ID Card">ID Card</option>
+      <option value="Ornaments">Ornaments</option>
+      <option value="Others">Others</option>
+    </select>
+
+    <label for="itemDesc">Item Description:</label>
+    <textarea id="itemDesc" name="itemDesc" rows="4" placeholder="Describe your lost item..." required></textarea>
+
+    <label for="location">Last Seen Location:</label>
+    <input type="text" id="location" name="location" required>
+
+    <label for="dateLost">Date Lost:</label>
+    <input type="date" id="dateLost" name="dateLost" required>
+
+    <label for="contact">Your Contact Email:</label>
+    <input type="email" id="contact" name="contact" required>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="statusMsg" style="color: green; font-weight: bold; text-align: center;"></p>
+</div>
+
+<footer>
+  &copy; 2025 RIT Chennai
+</footer>
+
+<script>
+  document.getElementById('lostForm').addEventListener('submit', function(e) {
+    e.preventDefault(); // Prevent full page reload
+
+    const formData = new FormData(this);
+
+    fetch('submit_lost.php', {
+      method: 'POST',
+      body: formData
+    })
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById('statusMsg').textContent = data;
+      document.getElementById('lostForm').reset(); // Optional: clear form after submit
+    })
+    .catch(err => {
+      document.getElementById('statusMsg').textContent = '❌ Error submitting form.';
+    });
+  });
+</script>
+
+</body>
+</html>
